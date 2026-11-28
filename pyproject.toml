@@ -9,6 +9,19 @@ description = "Ask questions about messy spreadsheets with a small local LLM; an
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
+authors = [{ name = "nmihtrug" }]
+keywords = ["llm", "spreadsheet", "excel", "text-to-sql", "duckdb", "agent", "abstention", "vietnamese"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business :: Financial :: Spreadsheet",
+]
 dependencies = [
     "duckdb>=1.1",
     "pandas>=2.1",
@@ -23,6 +36,11 @@ dependencies = [
 dev = ["pytest>=8"]
 ui = ["gradio>=4"]
 decider = []
+
+[project.urls]
+Homepage = "https://github.com/nmihtrug/tallies"
+Issues = "https://github.com/nmihtrug/tallies/issues"
+Changelog = "https://github.com/nmihtrug/tallies/blob/main/CHANGELOG.md"
 
 [project.scripts]
 tallies = "tallies.cli:app"

@@ -1,4 +1,4 @@
-"""Regression tests for the final whole-branch review findings."""
+"""Regression tests: inputs that once produced wrong answers or uncaught errors."""
 import json
 from datetime import time
 
@@ -174,5 +174,5 @@ def test_architecture_doc_matches_routes():
     from pathlib import Path
 
     from tallies.pipeline import ROUTES
-    text = (Path(__file__).resolve().parents[2] / "docs" / "architecture.md").read_text(encoding="utf-8")
+    text = (Path(__file__).resolve().parents[1] / "docs" / "architecture.md").read_text(encoding="utf-8")
     assert "plan / sql / clarify" not in text and all(r in text for r in ROUTES)

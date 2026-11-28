@@ -5,4 +5,7 @@ dist/
 build/
 .pytest_cache/
 runs/
-.superpowers/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+*.bundle

@@ -1,4 +1,4 @@
-"""Thresholds that decide when to abstain. Defaults are uncalibrated; see docs/notes/decider-spike.md."""
+"""Thresholds that decide when to abstain. Defaults are uncalibrated; see docs/decision-model.md."""
 
 from __future__ import annotations
 

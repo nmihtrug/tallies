@@ -1,4 +1,4 @@
-"""Client for a Strands Decider server (POST /v1/systemone). API verified in docs/notes/decider-spike.md."""
+"""Client for a Strands Decider server (POST /v1/systemone). See docs/decision-model.md."""
 
 from __future__ import annotations
 

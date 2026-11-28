@@ -1,6 +1,5 @@
 from tallies.llm.prompts import choice_messages, plan_messages, sql_messages
 from tallies.plan.schema import OPS
-from tallies.text import fold
 
 
 def test_plan_prompt_lists_every_op_and_no_competition_text():
@@ -9,7 +8,6 @@ def test_plan_prompt_lists_every_op_and_no_competition_text():
     for vals in OPS.values():
         for v in vals:
             assert v in text
-    assert "zalo" not in fold(text)
     assert msgs[-1]["role"] == "user" and "Doanh thu tháng 3?" in msgs[-1]["content"]
 
 

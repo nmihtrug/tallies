@@ -8,7 +8,7 @@ from typing import Literal
 
 from tallies.reliability.policy import DEFAULT_THRESHOLDS
 
-DEFAULT_MODEL = "qwen3.5:4b"  # the model used in the smoke run (docs/notes/smoke-run.md)
+DEFAULT_MODEL = "qwen3.5:4b"  # small enough for a laptop CPU
 
 
 @dataclass

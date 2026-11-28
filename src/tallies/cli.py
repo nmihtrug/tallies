@@ -128,7 +128,7 @@ def eval_cmd(
     base_url: Optional[str] = typer.Option(None),
     decider_url: Optional[str] = typer.Option(None),
 ) -> None:
-    """Run every question in FOLDER and count right / wrong / abstained. No numbers are published by the repo."""
+    """Run every question in FOLDER and count right / wrong / abstained."""
     from tallies.eval import run_eval
 
     settings = Settings.from_env(model=model, base_url=base_url, decider_url=decider_url)
@@ -146,7 +146,7 @@ def eval_cmd(
 
 @app.command()
 def ui(port: int = typer.Option(7860, help="local port")) -> None:
-    """Start the local web UI (needs: pip install tallies[ui])."""
+    """Start the local web UI (needs the ui extra: pip install "tallies\\[ui]")."""
     try:
         from tallies.ui.app import build_ui
     except ImportError:
