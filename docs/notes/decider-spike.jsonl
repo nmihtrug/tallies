@@ -1,0 +1,12 @@
+{"case": "noul_en_yes", "answer": {"type": "noul", "noul": 0.3816}, "latency_ms_server": 4643.49, "wall_s": 4.65, "input_tokens": 150}
+{"case": "noul_en_no_gender", "answer": {"type": "noul", "noul": 0.0742}, "latency_ms_server": 4445.41, "wall_s": 4.45, "input_tokens": 145}
+{"case": "noul_vi_yes", "answer": {"type": "noul", "noul": 0.5918}, "latency_ms_server": 4928.05, "wall_s": 4.93, "input_tokens": 164}
+{"case": "noul_vi_no_gender", "answer": {"type": "noul", "noul": 0.1622}, "latency_ms_server": 4775.64, "wall_s": 4.78, "input_tokens": 158}
+{"case": "noul_vi_no_outrange", "answer": {"type": "noul", "noul": 0.057}, "latency_ms_server": 4850.9, "wall_s": 4.85, "input_tokens": 162}
+{"case": "noul_en_yes_with_criteria", "answer": {"type": "noul", "noul": 0.5459}, "latency_ms_server": 4578.08, "wall_s": 4.58, "input_tokens": 149}
+{"case": "noul_en_no_with_criteria", "answer": {"type": "noul", "noul": 0.2163}, "latency_ms_server": 4446.14, "wall_s": 4.45, "input_tokens": 144}
+{"case": "choice_col_vi", "answer": {"type": "choice", "choice": "thanh_tien", "probabilities": {"ngay": 0.0097, "khach": 0.0082, "mon": 0.0096, "thanh_tien": 0.9725}, "confidence": 0.9633}, "latency_ms_server": 4217.55, "wall_s": 4.22, "input_tokens": 134}
+{"case": "choice_value_vi", "answer": {"type": "choice", "choice": "Cà phê sữa", "probabilities": {"Cà phê sữa": 0.9735, "Trà đào": 0.0091, "Bánh mì": 0.0069, "none of these": 0.0105}, "confidence": 0.9646}, "latency_ms_server": 4419.56, "wall_s": 4.42, "input_tokens": 142}
+{"case": "choice_judge", "answer": {"type": "choice", "choice": "A", "probabilities": {"A": 0.7863, "B": 0.2137}, "confidence": 0.5726}, "latency_ms_server": 5333.81, "wall_s": 5.34, "input_tokens": 181}
+{"case": "score_en", "answer": {"type": "score", "score": 1.1885, "legend": {"0": "clear", "1": "somewhat ambiguous", "2": "very ambiguous"}, "probabilities": {"0": 0.2092, "1": 0.3932, "2": 0.3977}, "confidence": 0.3571}, "latency_ms_server": 4209.85, "wall_s": 4.21, "input_tokens": 135}
+{"case": "long_state_3000tok", "answer": {"http_error": 422, "body": "{\"detail\":\"prompt of 9467 tokens (9399 state + 68 question) exceeds the context window of 4096 tokens\"}"}, "latency_ms_server": null, "wall_s": 0.02, "input_tokens": null}

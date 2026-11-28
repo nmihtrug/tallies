@@ -1,0 +1,12 @@
+{"id": "cafe_en-01", "question": "What was total card revenue in February 2026?", "answer_type": "number", "answer": 319.0, "answerable": true}
+{"id": "cafe_en-02", "question": "How much was paid in cash overall?", "answer_type": "number", "answer": 527.0, "answerable": true}
+{"id": "cafe_en-03", "question": "Which item sold the most units?", "answer_type": "name", "answer": "Latte", "answerable": true}
+{"id": "cafe_en-04", "question": "How many lattes were sold in January 2026?", "answer_type": "number", "answer": 28.0, "answerable": true}
+{"id": "cafe_en-05", "question": "What is the average quantity per sale?", "answer_type": "number", "answer": 3.54, "answerable": true}
+{"id": "cafe_en-06", "question": "Which month had the highest card revenue?", "answer_type": "name", "answer": "2026-03", "answerable": true}
+{"id": "cafe_en-07", "question": "What are the top 2 items by units sold?", "answer_type": "list", "answer": ["Latte", "Espresso"], "answerable": true}
+{"id": "cafe_en-08", "question": "Was any mocha sold in March 2026?", "answer_type": "yes_no", "answer": true, "answerable": true}
+{"id": "cafe_en-09", "question": "What percentage of all revenue was paid by card?", "answer_type": "percent", "answer": 65.7, "answerable": true}
+{"id": "cafe_en-10", "question": "How many sales were there in March 2026?", "answer_type": "number", "answer": 40.0, "answerable": true}
+{"id": "cafe_en-11", "question": "Which barista made the most sales?", "answer_type": "name", "answer": null, "answerable": false}
+{"id": "cafe_en-12", "question": "What was card revenue in 2023?", "answer_type": "number", "answer": null, "answerable": false}

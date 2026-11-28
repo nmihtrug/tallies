@@ -1,0 +1,14 @@
+{"id": "shop_vi-01", "question": "Tổng doanh thu tháng 3/2026 là bao nhiêu?", "answer_type": "number", "answer": 16365000.0, "answerable": true}
+{"id": "shop_vi-02", "question": "Doanh thu tháng 4 năm 2026?", "answer_type": "number", "answer": 12275000.0, "answerable": true}
+{"id": "shop_vi-03", "question": "Món nào bán được nhiều tiền nhất?", "answer_type": "name", "answer": "Sinh tố bơ", "answerable": true}
+{"id": "shop_vi-04", "question": "Có bao nhiêu đơn hàng trong tháng 4/2026?", "answer_type": "number", "answer": 44.0, "answerable": true}
+{"id": "shop_vi-05", "question": "Khách nào mua nhiều tiền nhất?", "answer_type": "name", "answer": "Công ty Hải Âu", "answerable": true}
+{"id": "shop_vi-06", "question": "Doanh thu cà phê sữa tháng 3/2026?", "answer_type": "number", "answer": 2345000.0, "answerable": true}
+{"id": "shop_vi-07", "question": "Trung bình mỗi dòng hàng bán được bao nhiêu tiền?", "answer_type": "number", "answer": 141083.74, "answerable": true}
+{"id": "shop_vi-08", "question": "3 món bán chạy nhất theo số lượng là gì?", "answer_type": "list", "answer": ["Sinh tố bơ", "Cà phê sữa", "Trà đào"], "answerable": true}
+{"id": "shop_vi-09", "question": "Doanh thu tháng 4/2026 tăng bao nhiêu phần trăm so với tháng 3/2026?", "answer_type": "percent", "answer": -24.99, "answerable": true}
+{"id": "shop_vi-10", "question": "Trà đào chiếm bao nhiêu phần trăm tổng doanh thu?", "answer_type": "percent", "answer": 12.85, "answerable": true}
+{"id": "shop_vi-11", "question": "Có ai mua bánh flan không?", "answer_type": "yes_no", "answer": true, "answerable": true}
+{"id": "shop_vi-12", "question": "Ngày nào có doanh thu cao nhất?", "answer_type": "date", "answer": "2026-03-24", "answerable": true}
+{"id": "shop_vi-13", "question": "Có bao nhiêu khách hàng nữ?", "answer_type": "number", "answer": null, "answerable": false}
+{"id": "shop_vi-14", "question": "Doanh thu năm 2024 là bao nhiêu?", "answer_type": "number", "answer": null, "answerable": false}

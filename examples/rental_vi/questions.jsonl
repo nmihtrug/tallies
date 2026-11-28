@@ -1,0 +1,12 @@
+{"id": "rental_vi-01", "question": "Tổng tiền thu tháng 2/2026?", "answer_type": "number", "answer": 15180000.0, "answerable": true}
+{"id": "rental_vi-02", "question": "Phòng nào thu được nhiều tiền nhất?", "answer_type": "name", "answer": "P201", "answerable": true}
+{"id": "rental_vi-03", "question": "Tháng 3/2026 có bao nhiêu lần thu tiền?", "answer_type": "number", "answer": 4.0, "answerable": true}
+{"id": "rental_vi-04", "question": "Trung bình mỗi lần thu bao nhiêu tiền?", "answer_type": "number", "answer": 3768000.0, "answerable": true}
+{"id": "rental_vi-05", "question": "Ai thuê phòng P102?", "answer_type": "name", "answer": "Trần Thị Bình", "answerable": true}
+{"id": "rental_vi-06", "question": "Tổng tiền đã thu của phòng P201?", "answer_type": "number", "answer": 16560000.0, "answerable": true}
+{"id": "rental_vi-07", "question": "Tháng nào thu được nhiều tiền nhất?", "answer_type": "name", "answer": "2026-03", "answerable": true}
+{"id": "rental_vi-08", "question": "Phòng P101 chiếm bao nhiêu phần trăm tổng tiền thu?", "answer_type": "percent", "answer": 25.27, "answerable": true}
+{"id": "rental_vi-09", "question": "Có lần thu nào ghi chú tiền điện không?", "answer_type": "yes_no", "answer": true, "answerable": true}
+{"id": "rental_vi-10", "question": "Có bao nhiêu phòng khác nhau?", "answer_type": "number", "answer": 4.0, "answerable": true}
+{"id": "rental_vi-11", "question": "Diện tích phòng P101 là bao nhiêu mét vuông?", "answer_type": "number", "answer": null, "answerable": false}
+{"id": "rental_vi-12", "question": "Tổng tiền thu năm 2025?", "answer_type": "number", "answer": null, "answerable": false}

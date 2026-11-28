@@ -1,0 +1,10 @@
+{"id": "payroll_en-01", "question": "What was the total pay in March 2026?", "answer_type": "number", "answer": 7609.5, "answerable": true}
+{"id": "payroll_en-02", "question": "Which team earned the most pay?", "answer_type": "name", "answer": "Floor", "answerable": true}
+{"id": "payroll_en-03", "question": "How many hours did Alice work in March 2026?", "answer_type": "number", "answer": 87.0, "answerable": true}
+{"id": "payroll_en-04", "question": "What is the average shift length in hours?", "answer_type": "number", "answer": 5.81, "answerable": true}
+{"id": "payroll_en-05", "question": "How many staff are in the Floor team?", "answer_type": "number", "answer": 3.0, "answerable": true}
+{"id": "payroll_en-06", "question": "Who are the top 2 staff by total hours?", "answer_type": "list", "answer": ["Alice", "Chen"], "answerable": true}
+{"id": "payroll_en-07", "question": "How many shifts were logged in April 2026?", "answer_type": "number", "answer": 80.0, "answerable": true}
+{"id": "payroll_en-08", "question": "Did Fay work any shift in April 2026?", "answer_type": "yes_no", "answer": true, "answerable": true}
+{"id": "payroll_en-09", "question": "What is Bob's home address?", "answer_type": "name", "answer": null, "answerable": false}
+{"id": "payroll_en-10", "question": "What was the total pay in 2022?", "answer_type": "number", "answer": null, "answerable": false}
