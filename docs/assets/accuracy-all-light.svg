@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="296" viewBox="0 0 760 296" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<text x="0" y="22" fill="#0b0b0b" font-size="17" font-weight="600">Every model with tallies</text>
+<line x1="190.0" y1="38" x2="190.0" y2="262" stroke="#e4e3df" stroke-width="1"/>
+<text x="190.0" y="278" fill="#52514e" font-size="12" text-anchor="middle">0%</text>
+<line x1="307.5" y1="38" x2="307.5" y2="262" stroke="#e4e3df" stroke-width="1"/>
+<text x="307.5" y="278" fill="#52514e" font-size="12" text-anchor="middle">25%</text>
+<line x1="425.0" y1="38" x2="425.0" y2="262" stroke="#e4e3df" stroke-width="1"/>
+<text x="425.0" y="278" fill="#52514e" font-size="12" text-anchor="middle">50%</text>
+<line x1="542.5" y1="38" x2="542.5" y2="262" stroke="#e4e3df" stroke-width="1"/>
+<text x="542.5" y="278" fill="#52514e" font-size="12" text-anchor="middle">75%</text>
+<line x1="660.0" y1="38" x2="660.0" y2="262" stroke="#e4e3df" stroke-width="1"/>
+<text x="660.0" y="278" fill="#52514e" font-size="12" text-anchor="middle">100%</text>
+<text x="0" y="57" fill="#0b0b0b" font-size="13">Claude Opus 5.5</text>
+<path d="M190,44 H656.0 Q660.0,44 660.0,48 V58 Q660.0,62 656.0,62 H190 Z" fill="#2a78d6"/>
+<text x="668.0" y="57" fill="#0b0b0b" font-size="13">100%</text>
+<text x="0" y="85" fill="#0b0b0b" font-size="13">Claude Sonnet 4.6</text>
+<path d="M190,72 H656.0 Q660.0,72 660.0,76 V86 Q660.0,90 656.0,90 H190 Z" fill="#2a78d6"/>
+<text x="668.0" y="85" fill="#0b0b0b" font-size="13">100%</text>
+<text x="0" y="113" fill="#0b0b0b" font-size="13">GLM-5.3</text>
+<path d="M190,100 H656.0 Q660.0,100 660.0,104 V114 Q660.0,118 656.0,118 H190 Z" fill="#2a78d6"/>
+<text x="668.0" y="113" fill="#0b0b0b" font-size="13">100%</text>
+<text x="0" y="141" fill="#0b0b0b" font-size="13">DeepSeek V4.1 Flash</text>
+<path d="M190,128 H646.2083333333334 Q650.2083333333334,128 650.2083333333334,132 V142 Q650.2083333333334,146 646.2083333333334,146 H190 Z" fill="#2a78d6"/>
+<text x="658.2083333333334" y="141" fill="#0b0b0b" font-size="13">98%</text>
+<text x="0" y="169" fill="#0b0b0b" font-size="13">GPT-5.5</text>
+<path d="M190,156 H636.4166666666666 Q640.4166666666666,156 640.4166666666666,160 V170 Q640.4166666666666,174 636.4166666666666,174 H190 Z" fill="#2a78d6"/>
+<text x="648.4166666666666" y="169" fill="#0b0b0b" font-size="13">96%</text>
+<text x="0" y="197" fill="#0b0b0b" font-size="13">Qwen3.5-9B <tspan fill="#52514e" font-size="11">(open, 9B)</tspan></text>
+<path d="M190,184 H616.8333333333334 Q620.8333333333334,184 620.8333333333334,188 V198 Q620.8333333333334,202 616.8333333333334,202 H190 Z" fill="#2a78d6"/>
+<text x="628.8333333333334" y="197" fill="#0b0b0b" font-size="13">92%</text>
+<text x="0" y="225" fill="#0b0b0b" font-size="13">Claude Haiku 4.5</text>
+<path d="M190,212 H616.8333333333334 Q620.8333333333334,212 620.8333333333334,216 V226 Q620.8333333333334,230 616.8333333333334,230 H190 Z" fill="#2a78d6"/>
+<text x="628.8333333333334" y="225" fill="#0b0b0b" font-size="13">92%</text>
+<text x="0" y="253" fill="#0b0b0b" font-size="13">Qwen3.5-4B <tspan fill="#52514e" font-size="11">(open, 4B)</tspan></text>
+<path d="M190,240 H567.875 Q571.875,240 571.875,244 V254 Q571.875,258 567.875,258 H190 Z" fill="#2a78d6"/>
+<text x="579.875" y="253" fill="#0b0b0b" font-size="13">81%</text>
+</svg>
