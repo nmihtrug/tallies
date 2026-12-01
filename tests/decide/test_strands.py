@@ -73,3 +73,9 @@ def test_make_decider_picks_backend():
     llm = MockLLM([])
     assert isinstance(make_decider(Settings(), llm), LLMDecider)
     assert isinstance(make_decider(Settings(decider_url="http://x"), llm), FallbackDecider)
+
+
+def test_strands_decider_leaves_the_route_to_the_chat_model():
+    dec = make_decider(Settings(decider_url="http://decider.test"), MockLLM([]))
+    assert isinstance(dec.route_decider, LLMDecider)
+    assert not hasattr(make_decider(Settings(), MockLLM([])), "route_decider")

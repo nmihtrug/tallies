@@ -27,10 +27,9 @@ from tallies.types import Answer, Evidence, Step
 
 ROUTES = ["answer", "clarify"]
 NONE_OF_THESE = "none of these"
-ANSWERABLE_CRITERIA = {
-    "true": "the tables have every column, value and date range the question needs",
-    "false": "the tables lack a column, a value or the period the question needs",
-}
+# Asked plainly and without yes/no criteria: on the example questions Strands Decider separated answerable
+# from unanswerable questions best this way (docs/decision-model.md).
+ANSWERABLE_QUESTION = "Can this question be answered using only these tables? Question: {question}"
 SQL_SAMPLE_TEMPERATURE = 0.7
 JUDGE_TOP = 3
 LOG_TEXT_CHARS = 4000
@@ -221,12 +220,13 @@ class Session:
         policy = self.agent.policy
         dec = self.agent.decider
 
-        d = self._gate(rec, "answerable", dec.yes_no, self.profile_text, f"Question: {question}", ANSWERABLE_CRITERIA)
+        d = self._gate(rec, "answerable", dec.yes_no, self.profile_text, ANSWERABLE_QUESTION.format(question=question))
         steps.append(Step("answerable", {"p": None if d is None else d.p}))
         if d is not None and not policy.allows("answerable", d.p):
             return self._finish(rec, steps, {})
 
-        d = self._gate(rec, "route", dec.choose, self.profile_text,
+        route_dec = getattr(dec, "route_decider", dec)  # a decision model may leave this gate to the chat model
+        d = self._gate(rec, "route", route_dec.choose, self.profile_text,
                        f"Question: {question}\nanswer = the question is clear enough to answer from these tables; "
                        f"clarify = it is too vague (it does not say what to measure or which items).", ROUTES)
         route = d.choice if d is not None and d.choice in ROUTES else "answer"

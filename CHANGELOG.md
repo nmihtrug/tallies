@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- A date `range` from a month start to the first of a later month now excludes the end day, as models mean
+  it (`2026-02-01` to `2026-03-01` is February).
+- A `group_by` column that repeats the `time_bucket` column is dropped, so "which month" groups by month.
+- A plan with `group_by` and no measure lists the groups instead of failing.
+- `tallies eval` accepts a one-item list for a single-value answer.
+- The answerable gate asks "Can this question be answered using only these tables?" without yes/no criteria,
+  which separates the example questions much better with Strands Decider.
+- With `--decider-url`, the answer-or-clarify gate stays with the chat model; Strands Decider flagged most
+  clear questions as needing clarification.
+- README: accuracy charts for eight models, with and without tallies.
+
 ## 0.1.0 - 2026-11-28
 
 First release.

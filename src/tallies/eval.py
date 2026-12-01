@@ -41,6 +41,8 @@ def outcome(gold: dict, abstained: bool, value: Any) -> str:
     if abstained:
         return "abstain"
     t = gold["answer_type"]
+    if isinstance(value, (list, tuple)) and len(value) == 1 and not isinstance(gold["answer"], (list, tuple)):
+        value = value[0]  # a one-item list answers a single-value question
     return "right" if normalize_value(value, t) == normalize_value(gold["answer"], t) else "wrong"
 
 

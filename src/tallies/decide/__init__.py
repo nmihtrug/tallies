@@ -36,7 +36,12 @@ class FallbackDecider:
 
 def make_decider(settings: Settings, llm: LLMClient) -> Decider:
     if settings.decider_url:
-        return FallbackDecider(StrandsDecider(settings.decider_url), LLMDecider(llm))
+        chat = LLMDecider(llm)
+        dec = FallbackDecider(StrandsDecider(settings.decider_url), chat)
+        # Strands Decider rated most clear example questions as needing clarification, so the
+        # answer-or-clarify gate stays with the chat model (docs/decision-model.md).
+        dec.route_decider = chat
+        return dec
     return LLMDecider(llm)
 
 

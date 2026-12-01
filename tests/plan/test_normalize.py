@@ -95,3 +95,22 @@ def test_missing_join_is_added_when_columns_live_in_a_joinable_table(profile):
 def test_no_join_added_when_columns_are_local(profile):
     raw = {"source": "sales", "measure": {"agg": "sum", "column": "Thành tiền"}, "answer_type": "number"}
     assert normalize_plan(raw, profile).join is None
+
+
+def test_group_by_repeating_the_time_bucket_column_is_dropped(profile):
+    plan = normalize_plan({"source": "sales", "measure": {"agg": "sum", "column": "Thành tiền"},
+                           "group_by": ["Ngày"], "time_bucket": ["Ngày", "month"], "top_k": 1,
+                           "answer_type": "name"}, profile)
+    assert plan.group_by == []
+    assert plan.time_bucket[0] == "Ngày"
+
+
+def test_missing_measure_with_group_by_lists_the_groups(profile):
+    plan = normalize_plan({"source": "sales", "group_by": ["Món"], "answer_type": "list",
+                           "filters": [{"column": "Mã đơn", "op": "eq", "value": "DH01"}]}, profile)
+    assert plan.measure.agg == "count"
+
+
+def test_empty_measure_with_group_by_lists_the_groups(profile):
+    plan = normalize_plan({"source": "sales", "group_by": ["Món"], "measure": {}, "answer_type": "list"}, profile)
+    assert plan.measure.agg == "count"

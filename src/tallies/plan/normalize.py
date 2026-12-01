@@ -224,9 +224,12 @@ class _Repairer:
         return "number"
 
     def run(self, raw: Any) -> QueryPlan:
-        if not isinstance(raw, dict) or "measure" not in raw:
+        if not isinstance(raw, dict) or ("measure" not in raw and not raw.get("group_by")):
             raise PlanNotApplicable("the plan JSON has no `measure`")
         plan = copy.deepcopy(raw)
+        if not plan.get("measure") and plan.get("group_by"):
+            plan["measure"] = {"agg": "count"}  # "who rents P102?" -> list the groups
+            self.note("missing measure with group_by -> count")
         self.source(plan)
         j = plan.get("join")
         if j is not None and not (isinstance(j, dict) and all(isinstance(j.get(k), str) for k in ("table", "left_on", "right_on"))):
@@ -259,6 +262,9 @@ class _Repairer:
             self.note("time_bucket object -> [column, unit]")
         elif isinstance(tb, list) and tb:
             plan["time_bucket"] = [self.column(tb[0])] + tb[1:]
+        if plan.get("time_bucket") and plan["time_bucket"][0] in plan["group_by"]:
+            plan["group_by"] = [g for g in plan["group_by"] if g != plan["time_bucket"][0]]
+            self.note(f"group_by {plan['time_bucket'][0]!r} dropped: it is the time_bucket column")
         tk = plan.get("top_k")
         if isinstance(tk, str):
             plan["top_k"] = int(tk) if tk.strip().isdigit() else None

@@ -149,3 +149,22 @@ def test_grouped_date_answer_returns_the_key(run):
     v = run({"source": "sales", "measure": SUM, "group_by": ["Ngày"], "order": "desc", "top_k": 1,
              "answer_type": "date"})
     assert str(v)[:10] == "2026-03-01"
+
+
+def test_date_range_ending_on_a_month_start_excludes_that_day(run):
+    # models write a calendar month as 2026-02-01 .. 2026-03-01, meaning "up to March"
+    assert run({"source": "sales", "measure": SUM, "answer_type": "number",
+                "filters": [{"column": "Ngày", "op": "range", "low": "2026-02-01", "high": "2026-03-01"}]}) in (None, 0)
+
+
+def test_date_range_ending_mid_month_includes_that_day(run):
+    assert run({"source": "sales", "measure": SUM, "answer_type": "number",
+                "filters": [{"column": "Ngày", "op": "range", "low": "2026-03-01", "high": "2026-03-05"}]}) == 85000
+
+
+def test_date_range_with_a_datetime_low_and_date_high(profile, store):
+    from datetime import datetime
+    qp = QueryPlan.model_validate({"source": "sales", "measure": SUM, "answer_type": "number", "filters": [
+        {"column": "Ngày", "op": "range", "low": datetime(2026, 3, 1, 0, 0), "high": "2026-04-01"}]})
+    cq = compile_plan(qp, profile)
+    assert extract_value(store.run(cq.sql, cq.params), qp) == 85000

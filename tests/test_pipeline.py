@@ -172,3 +172,23 @@ def test_log_keeps_attempt_errors(tmp_path):
     [rec] = read_log(tmp_path / "log.jsonl")
     att = {a["source"]: a for a in rec["attempts"]}
     assert "Doanh số" in att["plan_fast"]["error"] and att["sql_0"]["error"] is None and att["sql_0"]["value"] == 70000
+
+
+def test_answerable_gate_asks_plainly_without_criteria():
+    seen = []
+
+    class Rec(MockDecider):
+        def yes_no(self, state, question, criteria=None):
+            seen.append((question, criteria))
+            return super().yes_no(state, question, criteria)
+    base = decider()
+    session(script(PLAN_SUM), Rec(base.rule)).ask("Tổng doanh thu cà phê?")
+    q, criteria = seen[0]
+    assert q.startswith("Can this question be answered using only these tables?") and criteria is None
+
+
+def test_route_goes_to_the_route_decider_when_one_is_set():
+    dec = decider(route="clarify")
+    dec.route_decider = decider(route="answer")
+    a = session(script(PLAN_SUM), dec).ask("Tổng doanh thu cà phê?")
+    assert not a.abstained and a.value == 70000

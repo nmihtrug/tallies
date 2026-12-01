@@ -19,6 +19,16 @@ The pipeline catches format mistakes, but not every misreading of the question. 
 A larger hosted model handled the same questions better (it refused the last one), but its endpoint returned
 no logprobs, so its gate decisions were marked uncalibrated.
 
+## Found in the model comparison
+
+From [model-comparison.md](model-comparison.md):
+
+- **Long thinking calls behind a Cloudflare quick tunnel fail with HTTP 524** after 100 s, because responses
+  are not streamed.
+- **A date `range` ending on the first of a month excludes that day.** A model writes February as
+  `2026-02-01` to `2026-03-01`, so this rule matches what it means. A range that really should include the 1st
+  of the next month loses that day.
+
 ## Gates and confidence
 
 - Default thresholds are not calibrated on real data.

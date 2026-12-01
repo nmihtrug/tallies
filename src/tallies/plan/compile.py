@@ -117,14 +117,20 @@ class _Ctx:
                 return f"{lhs} = ?", params
             return f"{lhs} IN ({', '.join('?' * len(params))})", params
         parts, params = [], []
-        if f.low is not None:
+        lo = self._val(f.low, prof) if f.low is not None else None
+        if lo is not None:
             parts.append(f"{c} >= ?")
-            params.append(self._val(f.low, prof))
+            params.append(lo)
         if f.high is not None:
             hi = self._val(f.high, prof)
             if is_time and isinstance(hi, date) and not isinstance(hi, datetime):
+                # A date range is inclusive, except that 2026-02-01 .. 2026-03-01 is how models write
+                # "February": an end on the first of a month, from a month start, is the exclusive bound.
+                lo_d = lo.date() if isinstance(lo, datetime) else lo
+                lo_day = lo_d.day if isinstance(lo_d, date) else 1
+                month_span = hi.day == 1 and lo_day == 1 and (lo_d is None or lo_d < hi)
                 parts.append(f"{c} < ?")
-                params.append(hi + timedelta(days=1))
+                params.append(hi if month_span else hi + timedelta(days=1))
             else:
                 parts.append(f"{c} <= ?")
                 params.append(hi)

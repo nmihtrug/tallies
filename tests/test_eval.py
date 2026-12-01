@@ -61,3 +61,10 @@ def test_run_eval_counts_and_score(tmp_path):
 def test_run_eval_limit(tmp_path):
     rep = run_eval(_dataset(tmp_path), _agent(), limit=2)
     assert rep.n == 2
+
+
+def test_one_item_list_matches_a_single_name():
+    from tallies.eval import outcome
+    gold = {"answerable": True, "answer_type": "name", "answer": "Trần Thị Bình"}
+    assert outcome(gold, False, ["Trần Thị Bình"]) == "right"
+    assert outcome(gold, False, ["Trần Thị Bình", "Lan"]) == "wrong"
